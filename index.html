@@ -208,10 +208,10 @@
   #projects { padding-top: 40px; }
 
   .projects-tiles {
-    display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px;
   }
   @media (max-width: 640px) {
-    .projects-tiles { grid-template-columns: 1fr; }
+    .projects-tiles { grid-template-columns: minmax(0, 1fr); }
   }
   .project-tile {
     border: 1px solid var(--border); padding: 22px 24px; background: var(--bg-raised);
@@ -222,7 +222,9 @@
 
   .tile-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
   .tile-header h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; margin: 0; }
-  .tile-status { font-family: var(--font-mono); font-size: 0.68rem; padding: 2px 7px; border: 1px solid; white-space: nowrap; }
+  .tile-title { display: flex; align-items: center; gap: 10px; }
+  .tile-logo { width: 32px; height: 32px; flex: none; display: block; }
+  .tile-status { font-family: var(--font-mono); font-size: 0.68rem; padding: 2px 7px; border: 1px solid; max-width: 45%; text-align: center; }
   .tile-status.live { color: var(--signal); border-color: var(--signal); }
   .tile-status.staging { color: var(--accent); border-color: var(--accent); }
   .tile-status.progress { color: var(--text-muted); border-color: var(--text-muted); }
@@ -375,6 +377,67 @@
 
         <div class="project-tile">
           <div class="tile-header">
+            <div class="tile-title"><img class="tile-logo" src="projects/assets/logos/ash-logo.png" alt="" width="32" height="32"><h3>Ash</h3></div>
+            <span class="tile-status progress">In progress</span>
+          </div>
+          <p class="tile-summary">Personal voice assistant: a Python orchestrator driving Claude tool calling, woken by a custom trained "Hey Ash" wake word.</p>
+          <ul class="tile-bullets">
+            <li>Tool calling loop on the Anthropic Messages API executes tool requests and feeds results back until the model produces a final answer</li>
+            <li>Execution and personality kept separate: tools run literally, a versioned persona spec styles the reply, destructive actions always need confirmation</li>
+            <li>Custom "Hey Ash" wake word model trained on synthetic speech with adversarial negatives and noise augmentation, exported to ONNX</li>
+            <li>Personalisation layer injects active project, standing facts, and recent commands into every request</li>
+            <li>Fully local speech stack keeps voice at zero marginal cost, estimated AUD $10 to 20 a month in total</li>
+          </ul>
+          <div class="tile-stack-label">Stack</div>
+          <div class="tile-stack-tags"><span>Python</span><span>Claude API</span><span>ONNX</span></div>
+          <div class="tile-integrations-label">Integrations</div>
+          <table class="tile-integrations-table">
+            <thead><tr><th>Service</th><th>Role</th></tr></thead>
+            <tbody>
+              <tr><td>Claude API</td><td>Reasoning and tool calling orchestration</td></tr>
+              <tr><td>openWakeWord</td><td>Custom "Hey Ash" wake word detection</td></tr>
+              <tr><td>Whisper</td><td>Local speech to text</td></tr>
+              <tr><td>Piper</td><td>Local text to speech</td></tr>
+              <tr><td>AWS Lambda</td><td>Cloud orchestrator for all devices (planned)</td></tr>
+            </tbody>
+          </table>
+          <div class="tile-buttons">
+            <a class="btn-arch" href="projects/ash.html">Architecture</a>
+          </div>
+        </div>
+
+        <div class="project-tile">
+          <div class="tile-header">
+            <div class="tile-title"><img class="tile-logo" src="projects/assets/logos/mechanicpulse-logo.png" alt="" width="32" height="32"><h3>MechanicPulse</h3></div>
+            <span class="tile-status progress">In progress</span>
+          </div>
+          <p class="tile-summary">Photo based repair approval for car workshops: the mechanic texts a quote link, the customer approves from their phone browser with no login or app.</p>
+          <ul class="tile-bullets">
+            <li>Application developer on a 3 person team, owning the mechanic app and the customer report page</li>
+            <li>Customer links secured by a single use, high entropy token hashed before storage, so a database leak cannot produce working links</li>
+            <li>Browser uploads straight to a private S3 bucket via short lived presigned URLs, the API never touches file bytes</li>
+            <li>Found and fixed an iOS Safari bug where WebP silently fell back to PNG, making compressed photos larger</li>
+            <li>Append only events table tracks time to decision and approval rate from the first customer link</li>
+          </ul>
+          <div class="tile-stack-label">Stack</div>
+          <div class="tile-stack-tags"><span>Next.js</span><span>TypeScript</span><span>Fastify</span><span>PostgreSQL</span></div>
+          <div class="tile-integrations-label">Integrations</div>
+          <table class="tile-integrations-table">
+            <thead><tr><th>Service</th><th>Role</th></tr></thead>
+            <tbody>
+              <tr><td>AWS RDS</td><td>PostgreSQL with transactional, row locked writes</td></tr>
+              <tr><td>AWS S3</td><td>Private photo storage via presigned URLs</td></tr>
+              <tr><td>GitHub Actions</td><td>CI with Playwright on mobile Chrome and Safari</td></tr>
+              <tr><td>SMS provider</td><td>Quote link delivery (planned)</td></tr>
+            </tbody>
+          </table>
+          <div class="tile-buttons">
+            <a class="btn-arch" href="projects/mechanicpulse.html">Architecture</a>
+          </div>
+        </div>
+
+        <div class="project-tile">
+          <div class="tile-header">
             <h3>Search Sensei</h3>
             <span class="tile-status live">Live</span>
           </div>
@@ -407,33 +470,33 @@
 
         <div class="project-tile">
           <div class="tile-header">
-            <h3>Customer Income Capture Microservice</h3>
-            <span class="tile-status live">Live</span>
+            <div class="tile-title"><img class="tile-logo" src="projects/assets/logos/prosopo-logo.png" alt="" width="32" height="32"><h3>Prosopo</h3></div>
+            <span class="tile-status progress">Waiting for App Store submission</span>
           </div>
-          <p class="tile-summary">Backend microservice for direct income capture at card activation for a global banking client.</p>
+          <p class="tile-summary">iOS app for building and reusing AI personas as structured system prompts.</p>
           <ul class="tile-bullets">
-            <li>Replaced a 3 to 6 month manual review process with real time income capture at the point of card activation</li>
-            <li>Reached 61% customer adoption in the initial release</li>
-            <li>Cut external data vendor costs by 20% and lifted offer conversion by 12%</li>
-            <li>Extended existing Hadoop and Hive pipelines to feed captured income data to Tableau dashboards without new tooling</li>
-            <li>Apigee gateway handled auth and rate limiting, keeping the microservice focused on business logic</li>
+            <li>Temperature computed from tone base value plus a consistency slider: final temp = base + (consistency - 0.5) x 0.4, clamped to 0 to 1</li>
+            <li>Six tone presets (Precise 0.1 to Friendly 0.6) map user intent to LLM temperature without exposing raw values</li>
+            <li>OpenAI used to generate structured JSON persona suggestions from plain language descriptions, decoded directly into the Persona model</li>
+            <li>Two tier persistence: SwiftData for local drafts, Firestore for cloud sync per authenticated user</li>
+            <li>WidgetKit extension reads favourite persona from App Group UserDefaults for instant home screen access without a network call</li>
           </ul>
           <div class="tile-stack-label">Stack</div>
-          <div class="tile-stack-tags"><span>Java</span><span>Spring Boot</span><span>MongoDB</span><span>Kubernetes</span></div>
+          <div class="tile-stack-tags"><span>Swift</span><span>SwiftUI</span><span>SwiftData</span></div>
           <div class="tile-integrations-label">Integrations</div>
           <table class="tile-integrations-table">
             <thead><tr><th>Service</th><th>Role</th></tr></thead>
             <tbody>
-              <tr><td>Apigee</td><td>API gateway, auth, rate limiting</td></tr>
-              <tr><td>Jenkins</td><td>CI/CD build and deployment pipelines</td></tr>
-              <tr><td>Hadoop/Hive</td><td>Batch pipeline to enterprise datalake</td></tr>
-              <tr><td>AWS ECS</td><td>Container hosting post PCF migration</td></tr>
-              <tr><td>Tableau</td><td>Business analyst dashboards via datalake</td></tr>
+              <tr><td>Firebase Auth</td><td>Sign in with Apple and Google Sign In</td></tr>
+              <tr><td>Firestore</td><td>Cloud sync for finished personas per user</td></tr>
+              <tr><td>OpenAI API</td><td>Persona suggestion and prompt generation</td></tr>
+              <tr><td>WidgetKit</td><td>Home screen widget for quick persona access</td></tr>
+              <tr><td>App Groups</td><td>Shared UserDefaults between app and widget</td></tr>
             </tbody>
           </table>
           <div class="tile-buttons">
-            <a class="btn-arch" href="projects/income-capture-microservice.html">Architecture</a>
-            <a class="btn-download" href="projects/docs/IncomeCapture_Scope.pdf" download>Download report</a>
+            <a class="btn-arch" href="projects/prosopo.html">Architecture</a>
+            <a class="btn-download" href="projects/docs/Prosopo_Scope.pdf" download>Download report</a>
           </div>
         </div>
 
@@ -470,33 +533,33 @@
 
         <div class="project-tile">
           <div class="tile-header">
-            <h3>Prosopo</h3>
-            <span class="tile-status progress">In progress</span>
+            <h3>Customer Income Capture Microservice</h3>
+            <span class="tile-status live">Live</span>
           </div>
-          <p class="tile-summary">iOS app for building and reusing AI personas as structured system prompts.</p>
+          <p class="tile-summary">Backend microservice for direct income capture at card activation for a global banking client.</p>
           <ul class="tile-bullets">
-            <li>Temperature computed from tone base value plus a consistency slider: final temp = base + (consistency - 0.5) x 0.4, clamped to 0 to 1</li>
-            <li>Six tone presets (Precise 0.1 to Friendly 0.6) map user intent to LLM temperature without exposing raw values</li>
-            <li>OpenAI used to generate structured JSON persona suggestions from plain language descriptions, decoded directly into the Persona model</li>
-            <li>Two tier persistence: SwiftData for local drafts, Firestore for cloud sync per authenticated user</li>
-            <li>WidgetKit extension reads favourite persona from App Group UserDefaults for instant home screen access without a network call</li>
+            <li>Replaced a 3 to 6 month manual review process with real time income capture at the point of card activation</li>
+            <li>Reached 61% customer adoption in the initial release</li>
+            <li>Cut external data vendor costs by 20% and lifted offer conversion by 12%</li>
+            <li>Extended existing Hadoop and Hive pipelines to feed captured income data to Tableau dashboards without new tooling</li>
+            <li>Apigee gateway handled auth and rate limiting, keeping the microservice focused on business logic</li>
           </ul>
           <div class="tile-stack-label">Stack</div>
-          <div class="tile-stack-tags"><span>Swift</span><span>SwiftUI</span><span>SwiftData</span></div>
+          <div class="tile-stack-tags"><span>Java</span><span>Spring Boot</span><span>MongoDB</span><span>Kubernetes</span></div>
           <div class="tile-integrations-label">Integrations</div>
           <table class="tile-integrations-table">
             <thead><tr><th>Service</th><th>Role</th></tr></thead>
             <tbody>
-              <tr><td>Firebase Auth</td><td>Sign in with Apple and Google Sign In</td></tr>
-              <tr><td>Firestore</td><td>Cloud sync for finished personas per user</td></tr>
-              <tr><td>OpenAI API</td><td>Persona suggestion and prompt generation</td></tr>
-              <tr><td>WidgetKit</td><td>Home screen widget for quick persona access</td></tr>
-              <tr><td>App Groups</td><td>Shared UserDefaults between app and widget</td></tr>
+              <tr><td>Apigee</td><td>API gateway, auth, rate limiting</td></tr>
+              <tr><td>Jenkins</td><td>CI/CD build and deployment pipelines</td></tr>
+              <tr><td>Hadoop/Hive</td><td>Batch pipeline to enterprise datalake</td></tr>
+              <tr><td>AWS ECS</td><td>Container hosting post PCF migration</td></tr>
+              <tr><td>Tableau</td><td>Business analyst dashboards via datalake</td></tr>
             </tbody>
           </table>
           <div class="tile-buttons">
-            <a class="btn-arch" href="projects/prosopo.html">Architecture</a>
-            <a class="btn-download" href="projects/docs/Prosopo_Scope.pdf" download>Download report</a>
+            <a class="btn-arch" href="projects/income-capture-microservice.html">Architecture</a>
+            <a class="btn-download" href="projects/docs/IncomeCapture_Scope.pdf" download>Download report</a>
           </div>
         </div>
 
