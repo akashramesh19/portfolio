@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Read the stack trace before you change the code: Akash blogs</title>
+<meta name="description" content="Write down what the trace already told you, then change one thing. How I read a stack trace before I edit.">
+<meta property="og:title" content="Read the stack trace before you change the code">
+<meta property="og:description" content="Write down what the trace already told you, then change one thing.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://akashramesh.dev/blogs/read-the-stack-trace.html">
+<meta property="og:image" content="https://akashramesh.dev/og-image.png">
+<meta property="article:published_time" content="2026-12-31">
+<link rel="canonical" href="https://akashramesh.dev/blogs/read-the-stack-trace.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="blog.css">
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<header class="pin-bar">
+  <div class="pin-inner">
+    <a href="../index.html" class="pin-id">
+      <span class="pname">Akash Ramesh</span>
+      <span class="prole">Akash blogs</span>
+    </a>
+    <a href="index.html" class="pin-back">&larr; All notes</a>
+  </div>
+</header>
+
+<article class="post">
+  <div class="wrap">
+    <p class="post-date"><time datetime="2026-12-31">31 December 2026</time></p>
+    <h1 class="post-title">Read the stack trace before you change the code</h1>
+    <p class="dek">The first useful move on a bug is a sentence about what the trace already says. Skip that sentence and you edit the file you remember. The bug stays, and now there are two diffs.</p>
+
+    <div class="post-body">
+      <p>I start at the first frame that belongs to our code, not at the bottom of the library. Spring, ASP.NET, a driver, a template: those lines tell me the shape. The line we own tells me where to look. I copy that frame into a note before I open the editor.</p>
+
+      <h2>Four fields, then one edit</h2>
+      <ul>
+        <li><strong>Type.</strong> Null, timeout, conflict, auth, or something else. The type picks the kind of fix.</li>
+        <li><strong>Frame.</strong> The class, the method, and the line we own.</li>
+        <li><strong>Input.</strong> The request id, the record id, and the value that was null, duplicated, or late.</li>
+        <li><strong>Left alone.</strong> The neighbouring code that is still doing its job.</li>
+      </ul>
+      <p>A filled note for a timeout looks like this. The ids are an example. The fields are the point.</p>
+      <pre>Type: timeout
+Frame: PaymentService.charge, line 88
+Input: request 9f2c, payment 4412, downstream call at 8s
+Left alone: the amount calculation</pre>
+      <p>Then I change one thing. I run the same path that produced the trace. If the trace moves, I learned something. If the trace is the same, I revert. I do not stack a second guess on the first.</p>
+
+      <h2>Read the type out loud</h2>
+      <p>The type matters more than the message. A timeout and a null ask for different edits. I have lost an hour treating a timeout as a logic bug, because I read the sentence and skipped the type. Say the type out loud. It takes five seconds. It stops the wrong edit.</p>
+      <p>The "left alone" line is there so the fix stays small. A scary trace makes people tidy the whole method. The tidy diff hides the real change, and the next reader cannot see what fixed the bug.</p>
+
+      <h2>When there is no trace</h2>
+      <p>If there is no trace, I do not invent one. I add the log that will produce the next one, and I ship that on its own if the bug is not in front of me. Guessing on a production path is how a small fault becomes two.</p>
+      <p>The fix links the trace, with secrets and customer data stripped. The next person should see the frame I saw, not a cleaned-up story of the fix.</p>
+    </div>
+
+    <aside class="practice">
+      <p class="practice-label">Practice</p>
+      <p>Write down what the trace already told you, then change one thing.</p>
+    </aside>
+
+    <nav class="post-pager" aria-label="More notes">
+      <a href="the-pull-request-i-can-review.html">
+        <span>Previous · 17 December 2026</span>
+        <strong>The pull request I can review in ten minutes</strong>
+      </a>
+      <a class="next" href="a-log-line-is-a-question.html">
+        <span>Next · 14 January 2027</span>
+        <strong>A log line is a question you will ask later</strong>
+      </a>
+    </nav>
+
+    <p class="back-home"><a href="index.html">&larr; Akash blogs</a></p>
+  </div>
+</article>
+
+<footer>
+  <div class="wrap">Akash Ramesh, Melbourne. <a href="../index.html">Portfolio</a></div>
+</footer>
+
+<script src="blog.js"></script>
+</body>
+</html>

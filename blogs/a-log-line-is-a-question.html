@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A log line is a question you will ask later: Akash blogs</title>
+<meta name="description" content="A log line names the request, the decision, and the reason. How I write the line I will grep during an incident.">
+<meta property="og:title" content="A log line is a question you will ask later">
+<meta property="og:description" content="A log line names the request, the decision, and the reason.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://akashramesh.dev/blogs/a-log-line-is-a-question.html">
+<meta property="og:image" content="https://akashramesh.dev/og-image.png">
+<meta property="article:published_time" content="2027-01-14">
+<link rel="canonical" href="https://akashramesh.dev/blogs/a-log-line-is-a-question.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="blog.css">
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<header class="pin-bar">
+  <div class="pin-inner">
+    <a href="../index.html" class="pin-id">
+      <span class="pname">Akash Ramesh</span>
+      <span class="prole">Akash blogs</span>
+    </a>
+    <a href="index.html" class="pin-back">&larr; All notes</a>
+  </div>
+</header>
+
+<article class="post">
+  <div class="wrap">
+    <p class="post-date"><time datetime="2027-01-14">14 January 2027</time></p>
+    <h1 class="post-title">A log line is a question you will ask later</h1>
+    <p class="dek">You will not read your logs when the feature works. You will read them when a request failed, you cannot reproduce it, and the only clue is what you chose to write down.</p>
+
+    <div class="post-body">
+      <p>I do not log the entrance of every method. "Entered create" tells me the process is alive. It does not tell me why the caller got the wrong result. I log the decision. What we chose, for which request, and which rule fired.</p>
+
+      <h2>Three fields</h2>
+      <ul>
+        <li><strong>Request.</strong> A correlation id the edge already minted. Apigee, the ASP.NET middleware, or a Spring filter. Pick that id up and pass it through. A second id, minted inside the service, splits the story in half.</li>
+        <li><strong>Decision.</strong> A verb and a result. Accepted, rejected, retried, skipped.</li>
+        <li><strong>Reason.</strong> A stable code, plus a short string for a human. <code>duplicate_submit</code>. <code>token_used</code>. <code>usage_already_reported</code>.</li>
+      </ul>
+      <p>A line I can use late at night:</p>
+      <pre>request=9f2c decision=rejected reason=duplicate_submit</pre>
+      <p>I grep the request id and see the decision. I do not log the body. Bodies carry names, account numbers, and tokens. A reason code does not. If I need the body to understand the decision, the reason is too vague, and I fix the reason.</p>
+
+      <h2>Levels are a promise</h2>
+      <p>Error means a person should look. Warn means the request ended on a path we already expect, and it is worth counting. Info is the decision. Debug stays off in production. If every line is info, the useful one is buried, and the person on call starts guessing.</p>
+      <p>I pick the level when I write the line, not when I am tired and scrolling. A rejected duplicate is info or warn. It is not an error unless the duplicate itself is the fault we did not expect.</p>
+
+      <h2>Grep it once before you close the ticket</h2>
+      <p>After the happy path works, I send one request that should reject, and I grep the correlation id. If I cannot see the decision in that one query, the log is not done. I fix the line before I call the ticket closed.</p>
+      <p>A chart can come later. The grep cannot wait. If the only view of the decision lags by five minutes, the incident will have moved on before the chart does.</p>
+    </div>
+
+    <aside class="practice">
+      <p class="practice-label">Practice</p>
+      <p>A log line names the request, the decision, and the reason.</p>
+    </aside>
+
+    <nav class="post-pager" aria-label="More notes">
+      <a href="read-the-stack-trace.html">
+        <span>Previous · 31 December 2026</span>
+        <strong>Read the stack trace before you change the code</strong>
+      </a>
+      <a class="next" href="idempotency-is-a-test.html">
+        <span>Next · 28 January 2027</span>
+        <strong>Idempotency is a test, not a comment</strong>
+      </a>
+    </nav>
+
+    <p class="back-home"><a href="index.html">&larr; Akash blogs</a></p>
+  </div>
+</article>
+
+<footer>
+  <div class="wrap">Akash Ramesh, Melbourne. <a href="../index.html">Portfolio</a></div>
+</footer>
+
+<script src="blog.js"></script>
+</body>
+</html>
