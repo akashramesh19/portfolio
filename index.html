@@ -90,7 +90,7 @@
       background: var(--bg); border-bottom: 1px solid var(--border);
       max-height: 0; overflow: hidden; transition: max-height 0.25s ease;
     }
-    .pin-inner nav.open { max-height: 300px; }
+    .pin-inner nav.open { max-height: 380px; }
     .pin-inner nav a { padding: 14px 24px; border-bottom: 1px solid var(--border); }
     .pin-inner nav a::after { display: none; }
     .nav-toggle { display: flex; }
@@ -283,6 +283,8 @@
   .contact-cta a:hover { color: var(--accent); border-color: var(--accent); }
 
   footer { padding: 32px 0 48px; color: var(--text-muted); font-size: 0.82rem; }
+  footer a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--border); padding-bottom: 1px; }
+  footer a:hover { color: var(--accent); border-color: var(--accent); }
 
   a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 </style>
@@ -301,6 +303,7 @@
       <a href="#about" data-nav>About</a>
       <a href="#looking" data-nav>Looking</a>
       <a href="#projects" data-nav>Projects</a>
+      <a href="blogs/">Akash blogs</a>
       <a href="#contact" data-nav>Contact</a>
     </nav>
     <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
@@ -577,7 +580,7 @@
     </div>
   </section>
 
-  <footer><div class="wrap">Akash Ramesh, Melbourne, Australia</div></footer>
+  <footer><div class="wrap">Akash Ramesh, Melbourne, Australia · <a href="blogs/">Akash blogs</a></div></footer>
 
 </div>
 

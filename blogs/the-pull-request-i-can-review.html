@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The pull request I can review in ten minutes: Akash blogs</title>
+<meta name="description" content="A pull request is ready when it states the outcome, the risk, and how you checked it. A note on the description I write before the diff grows.">
+<meta property="og:title" content="The pull request I can review in ten minutes">
+<meta property="og:description" content="A pull request is ready when it states the outcome, the risk, and how you checked it.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://akashramesh.dev/blogs/the-pull-request-i-can-review.html">
+<meta property="og:image" content="https://akashramesh.dev/og-image.png">
+<meta property="article:published_time" content="2026-12-17">
+<link rel="canonical" href="https://akashramesh.dev/blogs/the-pull-request-i-can-review.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="blog.css">
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<header class="pin-bar">
+  <div class="pin-inner">
+    <a href="../index.html" class="pin-id">
+      <span class="pname">Akash Ramesh</span>
+      <span class="prole">Akash blogs</span>
+    </a>
+    <a href="index.html" class="pin-back">&larr; All notes</a>
+  </div>
+</header>
+
+<article class="post">
+  <div class="wrap">
+    <p class="post-date"><time datetime="2026-12-17">17 December 2026</time></p>
+    <h1 class="post-title">The pull request I can review in ten minutes</h1>
+    <p class="dek">A reviewer should know the change before they open the diff. If they have to rebuild the intent from the files, the review takes the afternoon, and the careful comments land on the wrong thing.</p>
+
+    <div class="post-body">
+      <p>I write the description before the code is finished. Three lines.</p>
+      <ul>
+        <li><strong>Outcome.</strong> What is true when this lands, for the caller or the person on call.</li>
+        <li><strong>Risk.</strong> What can go wrong, and what I left alone on purpose.</li>
+        <li><strong>Check.</strong> The command I ran, and the path a test does not cover.</li>
+      </ul>
+      <p>Then I write the code to fit those lines. If the diff starts to carry a second decision, I stop and split it. A second pull request is cheaper than a review that has to hold two ideas at once.</p>
+
+      <h2>What I actually paste</h2>
+      <p>Here is a description I would send. The names change with the ticket. The shape does not.</p>
+      <pre>Outcome: A repeated submit returns the first result.
+Risk: The client retries on timeout. The read path is unchanged.
+Check: Retry test. The second call does not insert a row.</pre>
+      <p>The title is the outcome, not the activity. "Return the first result on a repeated submit" is a title. "Update service" is not. Six weeks later the ticket is closed. The title is the only clue left in the history.</p>
+
+      <h2>Short enough for a phone</h2>
+      <p>I link the ticket. I do not paste the ticket. The reviewer is here to check that the diff does the thing I claimed, not to re-read the story. If the description needs a diagram, the change is probably two changes.</p>
+      <p>"Tested locally" is not a check. Name the test. If you also clicked through a screen, say which screen and what you looked for. If you could not run the test, say that. A missing check is a fact. A vague check hides the fact.</p>
+
+      <h2>When I am the reviewer</h2>
+      <p>I use the same three lines as the start. If a line is missing, I ask for it before I read the diff. It feels slow. It is faster than reviewing the wrong change with care.</p>
+      <p>The description is part of the change. I update it when the diff changes. A description that still explains yesterday's approach is how a ten-minute review becomes an argument.</p>
+    </div>
+
+    <aside class="practice">
+      <p class="practice-label">Practice</p>
+      <p>A pull request is ready when it states the outcome, the risk, and how you checked it.</p>
+    </aside>
+
+    <nav class="post-pager" aria-label="More notes">
+      <span></span>
+      <a class="next" href="read-the-stack-trace.html">
+        <span>Next · 31 December 2026</span>
+        <strong>Read the stack trace before you change the code</strong>
+      </a>
+    </nav>
+
+    <p class="back-home"><a href="index.html">&larr; Akash blogs</a></p>
+  </div>
+</article>
+
+<footer>
+  <div class="wrap">Akash Ramesh, Melbourne. <a href="../index.html">Portfolio</a></div>
+</footer>
+
+<script src="blog.js"></script>
+</body>
+</html>

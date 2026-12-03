@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Idempotency is a test, not a comment: Akash blogs</title>
+<meta name="description" content="If a retry can run the work twice, the test sends it twice before you ship. A note on keys, unique constraints, and the assertion that counts.">
+<meta property="og:title" content="Idempotency is a test, not a comment">
+<meta property="og:description" content="If a retry can run the work twice, the test sends it twice before you ship.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://akashramesh.dev/blogs/idempotency-is-a-test.html">
+<meta property="og:image" content="https://akashramesh.dev/og-image.png">
+<meta property="article:published_time" content="2027-01-28">
+<link rel="canonical" href="https://akashramesh.dev/blogs/idempotency-is-a-test.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="blog.css">
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<header class="pin-bar">
+  <div class="pin-inner">
+    <a href="../index.html" class="pin-id">
+      <span class="pname">Akash Ramesh</span>
+      <span class="prole">Akash blogs</span>
+    </a>
+    <a href="index.html" class="pin-back">&larr; All notes</a>
+  </div>
+</header>
+
+<article class="post">
+  <div class="wrap">
+    <p class="post-date"><time datetime="2027-01-28">28 January 2027</time></p>
+    <h1 class="post-title">Idempotency is a test, not a comment</h1>
+    <p class="dek">The client will retry. The gateway will retry. A person will tap twice. A job will run again after a timeout. If the second run can insert a second row, send a second email, or report the same usage twice, the bug is already shipped. It is waiting for a slow response.</p>
+
+    <div class="post-body">
+      <p>I do not write "idempotent" in a comment and move on. I write the test that calls the work twice.</p>
+
+      <h2>Name the key first</h2>
+      <p>The key is the identity of the work, not the identity of the attempt. For a payment, it is the key the client sent. For a usage report, it is the tenant, the meter, and the period. For a one-time link, it is the hash of the token. If I cannot name the key, the operation is not safe to retry, and I stop there before I add the retry.</p>
+
+      <h2>Three cases</h2>
+      <ul>
+        <li><strong>Same key, same body, twice.</strong> The work happens once. The second call returns the first result.</li>
+        <li><strong>Same key, different body.</strong> Reject it. Do not quietly run the second version. The caller has a bug, and hiding it makes the next report worse.</li>
+        <li><strong>Two calls close together.</strong> No sleep between them. A check-then-insert that loses the race should fail the build, not pass because the test was polite.</li>
+      </ul>
+      <p>I assert on the side effect. A 200 on the second call is easy to return and easy to fake. The proof is the count. One row. One report. One message.</p>
+      <p>Where the store can enforce it, I use a unique constraint on the key. The database is better at this than an if statement between two requests. The comment can explain the constraint. The test is what keeps it true.</p>
+
+      <h2>The shape of the test</h2>
+      <p>The names will match the project. The shape should not. One key. Two calls. One side effect.</p>
+      <pre>@Test
+void secondCallDoesNotRepeatTheWork() {
+    var key = "tenant-7:meter:2026-12";
+    service.report(key, usage);
+    service.report(key, usage);
+
+    assertThat(store.count(key)).isEqualTo(1);
+}</pre>
+      <p>Retries are a transport fact. Idempotency is the decision to make the second call boring. You know you made that decision when the suite calls the work twice and the count stays at one.</p>
+    </div>
+
+    <aside class="practice">
+      <p class="practice-label">Practice</p>
+      <p>If a retry can run the work twice, the test sends it twice before you ship.</p>
+    </aside>
+
+    <nav class="post-pager" aria-label="More notes">
+      <a href="a-log-line-is-a-question.html">
+        <span>Previous · 14 January 2027</span>
+        <strong>A log line is a question you will ask later</strong>
+      </a>
+      <span></span>
+    </nav>
+
+    <p class="back-home"><a href="index.html">&larr; Akash blogs</a></p>
+  </div>
+</article>
+
+<footer>
+  <div class="wrap">Akash Ramesh, Melbourne. <a href="../index.html">Portfolio</a></div>
+</footer>
+
+<script src="blog.js"></script>
+</body>
+</html>
