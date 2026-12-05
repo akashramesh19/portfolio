@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Akash Ramesh: Full Stack Software Engineer</title>
-<meta name="description" content="Full Stack Software Engineer in Melbourne. Enterprise banking experience at Deloitte, real product ownership shipping a live B2B SaaS platform.">
-<meta property="og:title" content="Akash Ramesh: Full Stack Software Engineer">
+<title>Akash Ramesh: Software engineer, full stack and AI</title>
+<meta name="description" content="Software engineer, full stack and AI in Melbourne. Enterprise banking experience at Deloitte, real product ownership shipping a live B2B SaaS platform.">
+<meta property="og:title" content="Akash Ramesh: Software engineer, full stack and AI">
 <meta property="og:description" content="Enterprise banking experience at Deloitte, real product ownership shipping a live B2B SaaS platform. Based in Melbourne. Open to junior and graduate engineering roles.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://akashramesh.dev/og-image.png">
@@ -297,7 +297,7 @@
   <div class="pin-inner">
     <a href="#top" class="pin-id" style="text-decoration:none;">
       <span class="pname">Akash Ramesh</span>
-      <span class="prole">Full Stack Software Engineer</span>
+      <span class="prole">Software engineer, full stack and AI</span>
     </a>
     <nav id="mainNav">
       <a href="#about" data-nav>About</a>
@@ -384,25 +384,25 @@
             <div class="tile-title"><img class="tile-logo" src="projects/assets/logos/ash-logo.png" alt="" width="32" height="32"><h3>Ash</h3></div>
             <span class="tile-status progress">In progress</span>
           </div>
-          <p class="tile-summary">Personal voice assistant: a Python orchestrator driving Claude tool calling, woken by a custom trained "Hey Ash" wake word.</p>
+          <p class="tile-summary">Personal voice assistant on the laptop: a Python orchestrator, a Mac notch UI, and a custom trained "Hey Ash" wake word.</p>
           <ul class="tile-bullets">
-            <li>Tool calling loop on the Anthropic Messages API executes tool requests and feeds results back until the model produces a final answer</li>
-            <li>Execution and personality kept separate: tools run literally, a versioned persona spec styles the reply, destructive actions always need confirmation</li>
-            <li>Custom "Hey Ash" wake word model trained on synthetic speech with adversarial negatives and noise augmentation, exported to ONNX</li>
-            <li>Personalisation layer injects active project, standing facts, and recent commands into every request</li>
-            <li>Fully local speech stack keeps voice at zero marginal cost, estimated AUD $10 to 20 a month in total</li>
+            <li>A code router sends tool turns to Claude and live web questions to Matilda. A tool that has already run is never retried on the other model</li>
+            <li>File moves stay inside one sandbox folder. The tool confirms first, refuses deletes, and treats silence or an unclear answer as no</li>
+            <li>Custom "Hey Ash" wake word, local Whisper, and local Piper. A voice test answered a weather question out loud</li>
+            <li>A document crew runs in the background: Madhi briefs, Oli researches, Thooya drafts, and Kural reviews</li>
+            <li>A Swift notch app is a thin UI over the same Python agent, on a local socket</li>
           </ul>
           <div class="tile-stack-label">Stack</div>
-          <div class="tile-stack-tags"><span>Python</span><span>Claude API</span><span>ONNX</span></div>
+          <div class="tile-stack-tags"><span>Python</span><span>Swift</span><span>Claude API</span><span>ONNX</span></div>
           <div class="tile-integrations-label">Integrations</div>
           <table class="tile-integrations-table">
             <thead><tr><th>Service</th><th>Role</th></tr></thead>
             <tbody>
-              <tr><td>Claude API</td><td>Reasoning and tool calling orchestration</td></tr>
-              <tr><td>openWakeWord</td><td>Custom "Hey Ash" wake word detection</td></tr>
+              <tr><td>Claude API</td><td>Tool turns, briefing, and review</td></tr>
+              <tr><td>Matilda</td><td>Live web questions, research, and drafts</td></tr>
+              <tr><td>openWakeWord</td><td>Custom "Hey Ash" wake word</td></tr>
               <tr><td>Whisper</td><td>Local speech to text</td></tr>
               <tr><td>Piper</td><td>Local text to speech</td></tr>
-              <tr><td>AWS Lambda</td><td>Cloud orchestrator for all devices (planned)</td></tr>
             </tbody>
           </table>
           <div class="tile-buttons">
@@ -591,7 +591,7 @@
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* Typing effect */
-  var roleText = 'Full Stack Software Engineer, Melbourne, Australia';
+  var roleText = 'Software engineer, full stack and AI, Melbourne, Australia';
   var typedEl = document.getElementById('typedRole');
   var cursorEl = document.getElementById('typeCursor');
   if (typedEl) {
