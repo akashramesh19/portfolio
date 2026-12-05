@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ash: Akash Ramesh</title>
-<meta name="description" content="Personal voice assistant built on Claude tool calling, with a custom trained wake word and a fully local speech stack.">
+<meta name="description" content="Personal voice assistant on the laptop. Python orchestrator, Mac notch UI, and a custom trained Hey Ash wake word.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -176,7 +176,7 @@
   <div class="pin-inner">
     <a href="../index.html" class="pin-id">
       <span class="pname">Akash Ramesh</span>
-      <span class="prole">Full Stack Software Engineer</span>
+      <span class="prole">Software engineer, full stack and AI</span>
     </a>
     <a href="../index.html" class="pin-back">&larr; Back to portfolio</a>
   </div>
@@ -185,9 +185,9 @@
 <section class="hero">
   <div class="wrap">
     <h1 class="project-title">Ash: Personal Voice Assistant<span class="status">In progress</span></h1>
-    <p class="project-summary">Personal voice assistant built on Claude tool calling, with a custom trained wake word and a fully local speech stack.</p>
+    <p class="project-summary">A laptop voice assistant for one person. Python keeps the wake word, speech, and tools. A Mac notch app is the screen.</p>
     <div class="tags">
-      <span>Python</span><span>Claude API</span><span>Whisper</span><span>Piper</span><span>openWakeWord</span><span>ONNX</span><span>AWS Lambda (planned)</span><span>DynamoDB (planned)</span><span>Kotlin (planned)</span>
+      <span>Python</span><span>Swift</span><span>Claude API</span><span>Matilda</span><span>Whisper</span><span>Piper</span><span>openWakeWord</span><span>ONNX</span>
     </div>
   </div>
 </section>
@@ -196,10 +196,10 @@
   <div class="wrap">
     <h2 class="sectitle">What it is</h2>
     <p>
-      Ash is a voice assistant built for one user, not a product. Off the shelf assistants match fixed commands and know nothing about my work. Ash reasons about each request with an LLM and looks up my context before every reply. The name comes from my own, Akash.
+      Ash is a voice assistant built for one user, not a product. Off the shelf assistants match fixed commands and know nothing about my work. Ash looks up my context before every reply. The name comes from my own, Akash.
     </p>
     <p>
-      The project doubles as an end to end systems exercise: LLM tool calling, a speech pipeline, a custom trained model, documented architecture decisions, and a cloud deployment plan. Phase 1 of 4, the laptop agent, is nearing completion.
+      The laptop agent is the part in daily build. A spoken weather question has already come back out loud: wake word, Whisper, a tool, then Piper. A Mac notch app shows the turn and can answer a confirmation. Slow document work runs behind that, in a crew, so the voice loop stays short.
     </p>
   </div>
 </section>
@@ -208,7 +208,7 @@
   <div class="wrap">
     <h2 class="sectitle">Architecture</h2>
     <div class="arch-scroll">
-      <svg viewBox="0 0 1300 150" class="arch-svg" width="1300" height="150" role="img" aria-label="Voice pipeline: wake word to Whisper to orchestrator to Claude API to tools to persona to Piper">
+      <svg viewBox="0 0 1300 150" class="arch-svg" width="1300" height="150" role="img" aria-label="Voice pipeline: Hey Ash to Whisper to orchestrator to a router to tools to persona to Piper">
         <line x1="100" y1="54" x2="1180" y2="54" stroke="#5E2836" stroke-width="1.5"/>
 
         <line x1="100" y1="54" x2="100" y2="92" stroke="#5E2836" stroke-width="1.5"/>
@@ -225,7 +225,7 @@
 
         <line x1="640" y1="54" x2="640" y2="92" stroke="#5E2836" stroke-width="1.5"/>
         <rect x="565" y="92" width="150" height="34" fill="#3D0C15" stroke="#5E2836"/>
-        <text x="640" y="113" text-anchor="middle">Claude API</text>
+        <text x="640" y="113" text-anchor="middle">Router</text>
 
         <line x1="820" y1="54" x2="820" y2="92" stroke="#5E2836" stroke-width="1.5"/>
         <rect x="745" y="92" width="150" height="34" fill="#3D0C15" stroke="#5E2836"/>
@@ -244,7 +244,7 @@
       </svg>
     </div>
     <p class="arch-key">
-      A local wake word model listens for "Hey Ash", Whisper transcribes the request, and the orchestrator injects personal context before entering a Claude tool calling loop. Tool results are fed back until the model produces a final answer, which is styled by the persona layer and spoken by Piper. In later phases the orchestrator moves to AWS Lambda behind API Gateway, with laptop, phone, and Raspberry Pi agents as thin clients that each expose only their own tools.
+      A local wake word listens for "Hey Ash". Whisper transcribes. The orchestrator loads context, then a router in code picks the model: Claude for tool turns, Matilda for live web questions. Tools run, the persona styles the reply, and Piper speaks it. The notch app talks to this same Python process over a local socket. A document crew runs in the background and is not part of the spoken turn.
     </p>
   </div>
 </section>
@@ -255,33 +255,33 @@
 
     <div class="decision-card">
       <div class="decision-num">01</div>
-      <h3>Execution and personality are separate layers</h3>
+      <h3>Moves are limited in code, not in the prompt</h3>
       <p>
-        The execution layer parses the request, calls tools, and handles confirmations. It stays literal and correct however a command is phrased, and destructive actions such as delete or overwrite always require explicit confirmation. Only once the action is decided does the reply pass through Ash's voice, defined in a versioned persona spec loaded as the system prompt. Humour never changes what actually executes.
+        File moves stay inside one allowed folder. Paths are resolved first, so a parent path or a symlink that leaves the folder is refused. There is no delete and no new folder. A move waits for a clear yes. Silence, noise, a long sentence, or a click that disagrees with the words counts as no. The check lives in the tool, so neither Claude nor Matilda can skip it.
       </p>
     </div>
 
     <div class="decision-card">
       <div class="decision-num">02</div>
-      <h3>Custom trained "Hey Ash" wake word</h3>
+      <h3>The router is code</h3>
       <p>
-        openWakeWord has no pretrained "Hey Ash", so I trained a custom model on synthetic speech: generated voice clips, adversarial negative phrases, background noise augmentation, and a small classifier exported to ONNX. Getting the community Colab pipeline running meant debugging missing wheels, a subprocess import path issue, and a pronunciation dictionary failure caused by a punctuated phrase. Short one syllable triggers like bare "Ash" proved unreliable in testing.
+        Claude takes tool turns. Matilda takes live questions, because it can search and Claude cannot. If one model fails before a tool runs, the other is the fallback. After a tool has run, the turn is not sent to the second model, so a file move cannot happen twice. The choice is a rule in code, not another model call.
       </p>
     </div>
 
     <div class="decision-card">
       <div class="decision-num">03</div>
-      <h3>One tool registry, one line per tool</h3>
+      <h3>The notch is a thin screen</h3>
       <p>
-        Each tool is a single module with a JSON schema and a run() function, registered in one line. Built tools cover time, weather via Open-Meteo with IP based location fallback, and file operations such as moving files and creating folders, with confirmation on anything destructive.
+        The Mac UI is a small Swift app at the notch. It talks to the Python agent over a local socket. Wake word, Whisper, Piper, and the tools stay in Python, which is also what a later Raspberry Pi would run. A confirmation click is checked in Python: the id has to match the question that is still open.
       </p>
     </div>
 
     <div class="decision-card">
       <div class="decision-num">04</div>
-      <h3>Python, Lambda, and local speech for cost and velocity</h3>
+      <h3>Documents are a background crew</h3>
       <p>
-        Python was chosen over Java, my stronger language, because the tool calling code changes weekly and Python's LLM tooling is the most mature. Lambda over EC2 means near zero cost while idle, and running Whisper, Piper, and openWakeWord locally keeps the whole voice stack free. Estimated running cost is AUD $10 to 20 a month, mostly Claude API usage. Every decision is logged in an ADR file.
+        A spoken turn stays short. Drafting runs behind it. Madhi briefs on Claude, Oli researches on Matilda, Thooya drafts on Matilda, and Kural reviews on Claude. The draft is the long part, so the cheaper model writes it. Kural returns edits, not a second full document. The run is read with a status tool. Ash does not say it is finished until the code says the run ended.
       </p>
     </div>
   </div>
@@ -292,10 +292,10 @@
     <h2 class="sectitle">Roadmap</h2>
     <div class="outcomes-block">
       <ul>
-        <li>Phase 1, laptop agent (target 25 Oct 2026): a spoken command moves a file and reports the weather, with no typing</li>
-        <li>Phase 2, phone agent (to mid November): native Kotlin app with calls, texts, contacts, and push to talk</li>
-        <li>Phase 3, Raspberry Pi (to mid December): the same Python agent with a mic and speaker, replacing a bedroom Alexa</li>
-        <li>Phase 4, iterate: AWS deployment with Terraform, a graph based memory model, and a LoRA fine tune of an open model for routine commands</li>
+        <li>Phase 1, laptop agent, in progress: weather has been answered out loud. The bar still open is a spoken command that moves a file, with no typing</li>
+        <li>Phase 2, phone: a native Kotlin app, push to talk, calls and texts</li>
+        <li>Phase 3, Raspberry Pi: the same Python agent in the room, instead of a bedroom Alexa</li>
+        <li>Phase 4, later: graph memory, Lambda, and a small fine-tune for routine routing once there is real usage</li>
       </ul>
     </div>
   </div>
@@ -310,13 +310,15 @@
           <tr><th>Service</th><th>Role</th><th>Status</th></tr>
         </thead>
         <tbody>
-          <tr><td>Claude API</td><td>Reasoning and tool calling orchestration</td><td>Built</td></tr>
-          <tr><td>openWakeWord</td><td>Custom "Hey Ash" wake word detection</td><td>Built</td></tr>
+          <tr><td>Claude API</td><td>Tool turns, briefing, and review</td><td>Built</td></tr>
+          <tr><td>Matilda</td><td>Live web questions, research, and drafts</td><td>Built</td></tr>
+          <tr><td>openWakeWord</td><td>Custom "Hey Ash" wake word</td><td>Built</td></tr>
           <tr><td>Whisper</td><td>Local speech to text</td><td>Built</td></tr>
           <tr><td>Piper</td><td>Local text to speech</td><td>Built</td></tr>
-          <tr><td>Open-Meteo</td><td>Weather tool data</td><td>Built</td></tr>
-          <tr><td>AWS Lambda + API Gateway</td><td>Cloud orchestrator for all devices</td><td>Planned</td></tr>
-          <tr><td>DynamoDB</td><td>Memory and state</td><td>Planned</td></tr>
+          <tr><td>Open-Meteo</td><td>Weather tool</td><td>Built</td></tr>
+          <tr><td>Notch app</td><td>Mac screen over a local socket</td><td>Built</td></tr>
+          <tr><td>Local JSON memory</td><td>Active project, facts, recent commands</td><td>Built</td></tr>
+          <tr><td>AWS Lambda</td><td>Shared orchestrator for later devices</td><td>Planned</td></tr>
         </tbody>
       </table>
     </div>
